@@ -52,7 +52,8 @@ Add to course base image and do some R coding in a Docker container
 - do not need to copy + paste all of the layers from the base image
 - just need to add FROM risserlin/bcb420-base-image:winter2026 at the top
 - use example Bioconductor package installation commands to install DESeq2 (already installed), pheatmap (already installed), and enrichplot
-- that's it
+- that's it for the Dockerfile
+
 Build image:
 ```
 docker build -t bcb420_week1 . 
