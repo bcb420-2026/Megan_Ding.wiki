@@ -54,16 +54,17 @@ Add to course base image and do some R coding in a Docker container
 - use example Bioconductor package installation commands to install DESeq2 (already installed), pheatmap (already installed), and enrichplot
 - that's it
 Build image:
-
+```
 docker build -t bcb420_week1 . 
+```
 - names image to bcb420_week1
 - automatically detects file named Dockerfile in current directory (.)
 
 ### Create container
 Use similar command to previous journal entry:
-
+```
 docker run -e PASSWORD=changeit  -v C:/Users/mding/Desktop/BCB420:/home/rstudio/projects -p 8787:8787 bcb420_week1
-
+```
 ### Use container to do simple differential expression analysis
 - Open web browser and go to http://localhost:8787/
 - Login with username *rstudio*, password *changeit*
