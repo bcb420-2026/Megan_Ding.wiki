@@ -2,7 +2,7 @@
 ## Objective
 Install Docker and setup BCB420 course image
 ## Duration 
-15 min
+Jan. 6, 2025- 15 min
 ## Process
 ### Install Docker Desktop
 https://docs.docker.com/desktop/setup/install/windows-install/
@@ -45,7 +45,7 @@ Access RStudio server:
 ## Objective
 Add to course base image and do some R coding in a Docker container
 ## Duration
-35 min
+Jan. 8, 2025- 35 min
 ## Process
 ### Build on top of course base image
 - image should be in a file called *Dockerfile*
