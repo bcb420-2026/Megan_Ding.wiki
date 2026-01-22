@@ -2,45 +2,21 @@
 ## Objective
 Complete in-class exercise about exploring several GEO entries (“GSE201427”, “GSE166530”, “GSE162183”, “GSE186458”)
 ## Duration 
-Jan. 20-21, 2025- 2 hr 
+Jan. 20-22, 2026- 4 hr 
 ## Process
-### Q1. What type of data is it? Describe it. 
-GSE201427- bulk RNA-Seq, sequenced on Illumina HiSeq 4000 ([GPL20301](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GPL20301))
+### Bookdown
+[Bookdown ref for GitHub](https://bookdown.org/yihui/bookdown/github.html)
 
-GSE166530
-GSE162183
-GSE186458
-### Q2. What disease or model is it using? 
-GSE201427- use human Panc1 cells, treated either with control siRNA (siCtrl) or siRNA targeting SF3B1 (siSF3B1)
-- siCtrl cells were exposed to 1% O2 (hypoxia) or 21% O2, siSF3B1 cells to 1% O2 for 8 hours
-
-GSE166530
-GSE162183
-GSE186458
-
-### Q3. How many samples are there? What type of data is associated with the record?
-GSE201427- 
-GSE166530
-GSE162183
-GSE186458
-
-### Q4. How many control and how many disease?
-GSE201427
-GSE166530
-GSE162183
-GSE186458
-
-### Q5. Can you find out any information about the GEO dataset - GSE264108. Why or Why not?
-GSE201427
-GSE166530
-GSE162183
-GSE186458
+### Queries
+- lots of empty fields and undescriptive GSE summaries
+- SQL operators aren't case-sensitive!
+- some queries take a long time (I wonder if the language optimizes queries for me)
 
 ## Conclusions
-
-- I can now use Docker
-- I like that I can attach a local volume a virtual one
+- I wish GEO was more structured
+- I guess I really should try to learn SQL :(
 
 ## Outlook
-- I should probably use Docker to develop any R code that I want to be reproducible
+- GEOmetadb is a pretty useful package that I can see being useful for large scale meta-analyses or exploratory analyses
+- But for A1, I'll probably stick to using the online interface to query GEO and find an interesting dataset since I'll have access to more recent studies
 
