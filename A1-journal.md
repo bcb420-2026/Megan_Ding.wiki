@@ -33,13 +33,24 @@ Jan 31, 2026- 30 min
 - "mdd"[Description] since I am interested in the transcriptomic presentations of major depressive disorder
 - "2021"[Publication Date] : "3000"[Publication Date] to only include recent datasets published since 2021
 - "homo sapiens"[Organism] since we are required to analyse a human-based dataset
-- chose [GSE251778](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE251778), **Sex-specific and multiomic integration enhance accuracy of peripheral blood biomarkers of major depressive disorder [RNA-Seq]** since I think the sex-specific approach is key for MDD research and blood based transcriptomics have strong theraputic applications
+- chose [GSE251778](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE251778), *Sex-specific and multiomic integration enhance accuracy of peripheral blood biomarkers of major depressive disorder [RNA-Seq]*, since I think the sex-specific approach is key for MDD research and blood based transcriptomics have strong theraputic applications
 
 ### Dataset description
 
+|  | Total | Male | Female |
+|---|---|---|---|
+| n control | 89 | 34 | 55 |
+| n case | 80 | 30 | 50 |
+
+Associated study: [Using multiomic integration to improve blood biomarkers of major depressive disorder: a case-control study](https://pubmed.ncbi.nlm.nih.gov/39914267/)
+
+- large numbers of features met genome-wide significance, with 2749 (1527 up, 1222 down) and 1775 (1159 up, 616 down) DEGs in females and males, respectively (FDR < 0.1)
+- in females, GO enrichments involved hormone synthesis, such as thyroid/parathyroid, ovarian steroids, aldosterone (NES = 1.84, FDR = 0.03) and cortisol (NES = 1.84, FDR = 0.02), and the glutamatergic synapse (NES = 1.86, FDR = 0.04)
+- in males, they were notably related to: immune responses, such as phagocytosis (NES = 2.14, FDR < 10−4), Toll-like receptor signalling (NES = 1.67, FDR = 1.8 × 10−2), leukocyte transendothelial migration, necroptosis (NES = 1.72, FDR = 1.19 × 10−2), IL-17 signalling pathway (NES = 1.76, FDR = 7.22 10−3); energy metabolism, including oxidative phosphorylation (NES = 1.81, FDR = 3.81 × 10−3) glycolysis (NES = 1.71, FDR = 1.37 × 10−2), pentose phosphate pathway (NES = 1.84, FDR = 2.96 × 10−3), carbon metabolism (NES = 1.82, FDR = 3.99 × 10−3); the proteasome (NES = 2.21, FDR < 10−4); mTOR signalling (NES = 1.56, FDR = 4.59 × 10−2); and the synaptic vesicle cycle (NES = 1.88, FDR = 1.61 × 10−3).
 
 ## Conclusions
-
+- GSE251778 seems to be a dataset with all of the required characteristics, and an interesting premise
 
 ## Outlook
-
+- the original paper took a multi-omic approach (mRNA, miRNA, DNAm), this may suggest that mRNA-seq alone may have limited predictive ability for MDD
+- may be interesting to compare a sex stratified approach vs. an analysis that just includes sex as a covariate in DEA
