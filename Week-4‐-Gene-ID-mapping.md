@@ -43,15 +43,3 @@ searchAttributes(mart, pattern)
 - Use for making more human-readable figures
 - Comparing differently formatted gene lists
 
-# 4.2 Identifying interesting GEO entries
-## Objective
-
-## Duration 
-
-## Process
-
-
-## Conclusions
-
-
-## Outlook
