@@ -55,11 +55,11 @@ Associated study: [Using multiomic integration to improve blood biomarkers of ma
 - the original paper took a multi-omic approach (mRNA, miRNA, DNAm), this may suggest that mRNA-seq alone may have limited predictive ability for MDD
 - may be interesting to compare a sex stratified approach vs. an analysis that just includes sex as a covariate in DEA
 
-# 2. Count Cleaning
+# 2. Count Cleaning (not much to say) + DEA (frustrating)
 ## Objective
 Clean raw counts from GSE251778.
 ## Duration 
-Feb 8, 2026- 1 hr
+Feb 8-9, 2026- 10 hr
 
 ## Process
 
