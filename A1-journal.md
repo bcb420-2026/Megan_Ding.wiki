@@ -64,8 +64,16 @@ Feb 8, 2026- 1 hr
 ## Process
 
 ### Workflow
-- Not 100% vibing with the step order outlined on the assignment (why would I stress over ID mapping when I'll probably end up dropping half of the gene counts anyway?)
-- 
+- Not 100% vibing with the step order outlined on the assignment (why would I stress over ID mapping when I'll probably end up dropping 70% of the gene counts anyway?, why would I )
+My plan:
+1. Retrieve Data
+2. Outliers
+3. CPM filter
+4. ID Mapping (compare before vs. after CPM filtering)
+5. Normalize via TMM
+6. Outliers again
+7. DEA
+8. Visualize DEA
 ### Dataset description
 
 ## Conclusions
