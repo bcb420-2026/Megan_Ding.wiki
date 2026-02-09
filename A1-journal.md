@@ -74,8 +74,78 @@ My plan:
 6. Outliers again
 7. DEA
 8. Visualize DEA
-### Dataset description
 
+### Notes
+
+From Mokhtari et al. (2025):
+	       RIN (mRNA samples)	
+	       F value 	p-value
+MDD status	0.588	0.44
+Sex	        8.561	0.004
+
+There is a significant difference in RNA integrity numbers between sexes... Will we see this in the DEA???
+
+- weird volcano plots from different sex x mdd status contrasts
+- female control seems to have significantly lower expression in all genes compared to male controls, male cases, and female cases
+- tried both the QL and GLM fits
+
+QL:
+<img width="1182" height="730" alt="image" src="https://github.com/user-attachments/assets/a7163abf-6c04-40f3-9e11-db836d614967" />
+
+GLM:
+<img width="1182" height="730" alt="image" src="https://github.com/user-attachments/assets/5de0608f-1314-41fa-b34a-700f6bdf744e" />
+
+- QL looks better???
+
+GLM code:
+```
+glmfit_0_vs_1 <- edgeR::glmFit(edge, design)
+
+volcano_plot_contr_glm <- function(ft = glmfit_0_vs_1, contrast = contr, 
+                               contr_name = "MDDvctrl", 
+                               plt_title = "MDD vs control"){
+  glmtest_0_vs_1 <- edgeR::glmLRT(ft, contrast = contrast[, contr_name])
+  
+  tab <- topTags(glmtest_0_vs_1, n = Inf)$table %>%
+  rownames_to_column("gene") %>%
+  mutate(
+    neglog10P = -log10(PValue),
+    direction = case_when(
+      FDR < 0.05 & logFC > 0 ~ "Up",
+      FDR < 0.05 & logFC < 0 ~ "Down",
+      TRUE ~ "Not sig"
+    )
+  )
+
+ggplot(tab, aes(x = logFC, y = neglog10P)) +
+  geom_point(aes(color = direction), alpha = 0.7, size = 1.2) +
+  scale_color_manual(values = c(
+    "Up" = "red",
+    "Down" = "blue",
+    "Not sig" = "grey70"
+  )) +
+  geom_vline(xintercept = c(-1, 1), linetype = "dashed", color = "steelblue") +
+  geom_hline(yintercept = -log10(0.05), linetype = "dashed", color = "steelblue") +
+  theme_minimal() +
+  labs(
+    title = plt_title,
+    x = "log2 fold change (logFC)",
+    y = "-log10(p-value)",
+    color = NULL
+  )
+}
+
+
+for(n in colnames(contr)){
+  plot(volcano_plot_contr_glm(contr_name = n, 
+                               plt_title = n))
+}
+
+- expression heatmap is pretty much only picking up on sex differences
+- edgeR::glmQLFit won't even fit on a design matrix with just an intercept, condition, and sex (it crashes my R session after running for 5 minutes) -> only fits when there's a sex:condition interaction term!
+
+- I guess I should try to do the whole pipline stratified by sex ... sigh
+```
 ## Conclusions
 
 
