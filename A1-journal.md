@@ -54,3 +54,21 @@ Associated study: [Using multiomic integration to improve blood biomarkers of ma
 ## Outlook
 - the original paper took a multi-omic approach (mRNA, miRNA, DNAm), this may suggest that mRNA-seq alone may have limited predictive ability for MDD
 - may be interesting to compare a sex stratified approach vs. an analysis that just includes sex as a covariate in DEA
+
+# 2. Count Cleaning
+## Objective
+Clean raw counts from GSE251778.
+## Duration 
+Feb 8, 2026- 1 hr
+
+## Process
+
+### Workflow
+- Not 100% vibing with the step order outlined on the assignment (why would I stress over ID mapping when I'll probably end up dropping half of the gene counts anyway?)
+- 
+### Dataset description
+
+## Conclusions
+
+
+## Outlook
