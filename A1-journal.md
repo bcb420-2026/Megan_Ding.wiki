@@ -140,12 +140,11 @@ for(n in colnames(contr)){
   plot(volcano_plot_contr_glm(contr_name = n, 
                                plt_title = n))
 }
-
+```
 - expression heatmap is pretty much only picking up on sex differences
 - edgeR::glmQLFit won't even fit on a design matrix with just an intercept, condition, and sex (it crashes my R session after running for 5 minutes) -> only fits when there's a sex:condition interaction term!
 
 - I guess I should try to do the whole pipline stratified by sex ... sigh
-```
 ## Conclusions
 
 
