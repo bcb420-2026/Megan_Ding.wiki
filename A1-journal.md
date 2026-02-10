@@ -150,6 +150,8 @@ for(n in colnames(contr)){
 ```
 stratsvmixed <- RRHOComparison(male_list, female_list, mixed_list)
 ```
+
+## Compare to original paper's results
 - to compare to the original paper I wanted to download their DEA results but this code downloads an unreadable file:
 
 ```
@@ -161,8 +163,49 @@ if(!file.exists(file.path(download_dir, "mmc15.xlsx"))){
 }
 ```
 - I just included the excel file in my repo
+- rrho not working!!!
+```{r}
+# https://pmc.ncbi.nlm.nih.gov/articles/instance/11848217/bin/mmc15.xlsx
+
+# read in DEA results from original paper
+mokhtari_female <- read_excel(file.path(download_dir, "mmc15.xlsx"), sheet = "mrna_female")
+mokhtari_female_list <- as.data.frame(mokhtari_female[, c("GeneID", "log2FoldChange")])
+colnames(mokhtari_female_list) <- c("ensembl_gene_id", "logFC")
+mokhtari_male <- read_excel(file.path(download_dir, "mmc15.xlsx"), sheet = "mrna_male")
+mokhtari_male_list <- as.data.frame(mokhtari_male[, c("GeneID", "log2FoldChange")])
+colnames(mokhtari_male_list) <- c("ensembl_gene_id", "logFC")
+
+
+# rrho compare to our results
+mokhtari_malevmale <- RRHO(male_list, mokhtari_male_list, 
+                           alternative = "two.sided", plots = TRUE, outputdir = paste0(file.path(getwd()), "/rrho_plots"), labels = c("male", "mokhtari_male"))
+mokhtari_femalevfemale <- RRHO(female_list, mokhtari_female_list, 
+                               alternative = "two.sided", plots = TRUE, outputdir = paste0(file.path(getwd()), "/rrho_plots"), labels = c("female", "mokhtari_female"))
+# all 0s
+mokhtari_malevmalep2 <- pvalRRHO(mokhtari_malevmale, replications = 30)
+mokhtari_femalevfemalp2 <- pvalRRHO(mokhtari_femalevfemale, replications = 30)
+
+mokhtari_malevmale <- RRHO(male_list, mokhtari_male_list, 
+                           alternative = "enrichment")
+mokhtari_femalevfemale <- RRHO(female_list, mokhtari_female_list, 
+                               alternative = "enrichment")
+# also all 0s
+mokhtari_malevmalep1 <- pvalRRHO(mokhtari_malevmale, replications = 30)
+mokhtari_femalevfemalp1 <- pvalRRHO(mokhtari_femalevfemale, replications = 30)
+```
+- only getting p-values of 0 for one sided and 2 sided tests
+- interesting scatter plots though:
+<img width="1200" height="1200" alt="image" src="https://github.com/user-attachments/assets/17e14730-972f-4067-81cd-fd09f27352b4" />
+<img width="1200" height="1200" alt="image" src="https://github.com/user-attachments/assets/9ded6660-cad9-4ab1-9cc7-7d0cce31fce4" />
+- seems like there's good agreement for the highest ranked genes and then poor agreement for higher ranked genes
+- original paper used DESeq2 but I used edgeR
+- I wonder if there are other considerations that account for these differences
+
+
 ## Conclusions
 - sex stratified analysis looks better than the whole sample analysis
 - got quite a few up and down regulated genes in MDD vs. Control
+
 ## Outlook
+- I should probably use only the male or female strata in later assignments
 - I'm curious about ORA results now!
