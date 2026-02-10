@@ -145,7 +145,24 @@ for(n in colnames(contr)){
 - edgeR::glmQLFit won't even fit on a design matrix with just an intercept, condition, and sex (it crashes my R session after running for 5 minutes) -> only fits when there's a sex:condition interaction term!
 
 - I guess I should try to do the whole pipline stratified by sex ... sigh
+
+- can't run because it's taking > 20 minutes! -> would be interesting to see if one male's DE results are more similar to the unstratified results than the female's despite there being more females than males in the sample
+```
+stratsvmixed <- RRHOComparison(male_list, female_list, mixed_list)
+```
+- to compare to the original paper I wanted to download their DEA results but this code downloads an unreadable file:
+
+```
+download_dir <- file.path(getwd())
+
+# check if the file exists before downloading
+if(!file.exists(file.path(download_dir, "mmc15.xlsx"))){
+  download.file("https://pmc.ncbi.nlm.nih.gov/articles/instance/11848217/bin/mmc15.xlsx", file.path(download_dir, "mmc15.xlsx"), mode = "wb")
+}
+```
+- I just included the excel file in my repo
 ## Conclusions
-
-
+- sex stratified analysis looks better than the whole sample analysis
+- got quite a few up and down regulated genes in MDD vs. Control
 ## Outlook
+- I'm curious about ORA results now!
