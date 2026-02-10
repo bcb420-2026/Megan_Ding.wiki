@@ -78,11 +78,11 @@ My plan:
 ### Notes
 
 From Mokhtari et al. (2025):
-|RIN (mRNA samples)|	
+RIN (mRNA samples)	
+| | F value | p-value |
 |---|---|---|
-| |F value | p-value |
-|MDD status | 0.588 | 0.44 |
-|Sex | 8.561 | 0.004 |
+| MDD status | 0.588 | 0.44 |
+| Sex | 8.561 | 0.004 |
 
 There is a significant difference in RNA integrity numbers between sexes... Will we see this in the DEA???
 
