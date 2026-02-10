@@ -57,9 +57,9 @@ Associated study: [Using multiomic integration to improve blood biomarkers of ma
 
 # 2. Count Cleaning (not much to say) + DEA (frustrating)
 ## Objective
-Clean raw counts from GSE251778.
+Clean raw counts from GSE251778 and do DEA.
 ## Duration 
-Feb 8-9, 2026- 10 hr
+Feb 8-10, 2026- 15 hr
 
 ## Process
 
@@ -75,7 +75,7 @@ My plan:
 7. DEA
 8. Visualize DEA
 
-### Notes
+### Study Note
 
 From Mokhtari et al. (2025):
 RIN (mRNA samples)	
@@ -86,10 +86,9 @@ RIN (mRNA samples)
 
 There is a significant difference in RNA integrity numbers between sexes... Will we see this in the DEA???
 
-- weird volcano plots from different sex x mdd status contrasts
-- female control seems to have significantly lower expression in all genes compared to male controls, male cases, and female cases
-- tried both the QL and GLM fits
 
+### Compare models
+- tried both the QL and GLM fits
 QL:
 <img width="1182" height="730" alt="image" src="https://github.com/user-attachments/assets/a7163abf-6c04-40f3-9e11-db836d614967" />
 
@@ -142,17 +141,19 @@ for(n in colnames(contr)){
                                plt_title = n))
 }
 ```
+
+### Sex stratification adventures
 - expression heatmap is pretty much only picking up on sex differences
 - edgeR::glmQLFit won't even fit on a design matrix with just an intercept, condition, and sex (it crashes my R session after running for 5 minutes) -> only fits when there's a sex:condition interaction term!
 
 - I guess I should try to do the whole pipline stratified by sex ... sigh
 
-- can't run because it's taking > 20 minutes! -> would be interesting to see if one male's DE results are more similar to the unstratified results than the female's despite there being more females than males in the sample
+- can't run RRHOComparison on 3 sets because it's taking > 20 minutes! -> would be interesting to see if one male's DE results are more similar to the unstratified results than the female's despite there being more females than males in the sample
 ```
 stratsvmixed <- RRHOComparison(male_list, female_list, mixed_list)
 ```
 
-## Compare to original paper's results
+### Compare to original paper's results
 - to compare to the original paper I wanted to download their DEA results but this code downloads an unreadable file:
 
 ```
