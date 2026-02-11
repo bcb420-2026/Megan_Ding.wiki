@@ -203,6 +203,11 @@ mokhtari_femalevfemalp1 <- pvalRRHO(mokhtari_femalevfemale, replications = 30)
 - original paper used DESeq2 but I used edgeR
 - I wonder if there are other considerations that account for these differences
 
+### Compiling
+works!
+```
+docker run --rm -it -v C:/Users/mding/Desktop/BCB420/Megan_Ding:/home/rstudio/projects --user rstudio risserlin/bcb420-base-image /usr/local/bin/R -e "rmarkdown::render('/home/rstudio/projects/A1_MeganDing.Rmd',output_file='/home/rstudio/projects/A1_MeganDing.html')" > A1_MeganDing_out.html
+```
 
 ## Conclusions
 - sex stratified analysis looks better than the whole sample analysis
