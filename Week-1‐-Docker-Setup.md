@@ -2,7 +2,7 @@
 ## Objective
 Install Docker and setup BCB420 course image
 ## Duration 
-Jan. 6, 2025- 15 min
+Jan. 6, 2026- 15 min
 ## Process
 ### Install Docker Desktop
 https://docs.docker.com/desktop/setup/install/windows-install/
