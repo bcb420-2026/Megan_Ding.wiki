@@ -1,1 +1,109 @@
-h
+# 1 Annotation sources- GWAS catalog
+## Objective
+Answer key questions about GWAS catalog.
+## Duration 
+Feb. 22, 2026- 1 hr
+## Process
+ 1. What sort of data is it? What sort of information does it offer us?
+
+[GWAS catalog](https://www.ebi.ac.uk/gwas/home) is a database that contains summary statistics and raw results from genome wide association studies (GWASs) for >7 000 publications for >15 000 traits. It provides exploratory information about the statistical significance, direction, and strength of SNP-phenotype associations (and thereby indirect gene-phenotype associations as SNPs can be mapped to genes in various ways).
+
+ 2. When and where was it published? Was it published?
+
+It was [first published](https://pubmed.ncbi.nlm.nih.gov/24316577/) Dec. 13, 2013 in Nucleic Acids Research.
+
+ 3. Is this annotation set updated regularly or is it a static source?
+
+GWAS catalog adds new curated data approximately every two weeks!
+
+ 4. Where can I find this data? (link to the download web address or ftp site or publication where it can be found)
+
+From the [main download page](https://www.ebi.ac.uk/gwas/downloads), you may find various versions of the database, such as a [bare bones one](https://www.ebi.ac.uk/gwas/api/search/downloads/associations/v1.0?split=false) and [one that contains additional annotations](https://www.ebi.ac.uk/gwas/api/search/downloads/associations/v1.0.2?split=false). They also have an [ftp server](https://ftp.ebi.ac.uk/pub/databases/gwas/releases/latest/).
+
+ 5. How is the data formatted and released? Does it exist in some sort of standard file format?
+
+The most recent data are available as a tsv file with headers: 
+
+DATE ADDED TO CATALOG* +: Date a study is published in the catalog
+
+PUBMEDID* +: PubMed identification number
+
+FIRST AUTHOR* +: Last name and initials of first author
+
+DATE* +: Publication date (online (epub) date if available)
+
+JOURNAL* +: Abbreviated journal name
+
+LINK* +: PubMed URL
+
+STUDY* +: Title of paper
+
+DISEASE/TRAIT* +: Disease or trait examined in study
+
+INITIAL SAMPLE DESCRIPTION* +: Sample size and ancestry description for stage 1 of GWAS (summing across multiple Stage 1 populations, if applicable)
+
+REPLICATION SAMPLE DESCRIPTION* +: Sample size and ancestry description for subsequent replication(s) (summing across multiple populations, if applicable)
+
+REGION*: Cytogenetic region associated with rs number
+
+CHR_ID*: Chromosome number associated with rs number
+
+CHR_POS*: Chromosomal position associated with rs number
+
+REPORTED GENE(S)*: Gene(s) reported by author
+
+MAPPED GENE(S)*: Gene(s) mapped to the strongest SNP. If the SNP is located within a gene, that gene is listed. If the SNP is located within multiple genes, these genes are listed separated by commas. If the SNP is intergenic, the upstream and downstream genes are listed, separated by a hyphen.
+
+UPSTREAM_GENE_ID*: Entrez Gene ID for nearest upstream gene to rs number, if not within gene
+
+DOWNSTREAM_GENE_ID*: Entrez Gene ID for nearest downstream gene to rs number, if not within gene
+
+SNP_GENE_IDS*: Entrez Gene ID, if rs number within gene; multiple genes denotes overlapping transcripts
+
+UPSTREAM_GENE_DISTANCE*: distance in bp for nearest upstream gene to rs number, if not within gene
+
+DOWNSTREAM_GENE_DISTANCE*: distance in bp for nearest downstream gene to rs number, if not within gene
+
+STRONGEST SNP-RISK ALLELE*: SNP(s) most strongly associated with trait + risk allele (? for unknown risk allele). May also refer to a haplotype.
+
+SNPS*: Strongest SNP; if a haplotype it may include more than one rs number (multiple SNPs comprising the haplotype)
+
+MERGED*: denotes whether the SNP has been merged into a subsequent rs record (0 = no; 1 = yes;)
+
+SNP_ID_CURRENT*: current rs number (will differ from strongest SNP when merged = 1)
+
+CONTEXT*: provides information on a variant’s predicted most severe functional effect from Ensembl
+
+INTERGENIC*: denotes whether SNP is in intergenic region (0 = no; 1 = yes)
+
+RISK ALLELE FREQUENCY*: Reported risk/effect allele frequency associated with strongest SNP in controls (if not available among all controls, among the control group with the largest sample size). If the associated locus is a haplotype the haplotype frequency will be extracted.
+
+P-VALUE*: Reported p-value for strongest SNP risk allele (linked to dbGaP Association Browser). Note that p-values are rounded to 1 significant digit (for example, a published p-value of 4.8 x 10-7 is rounded to 5 x 10-7).
+
+PVALUE_MLOG*: -log(p-value)
+
+P-VALUE (TEXT)*: Information describing context of p-value (e.g. females, smokers).
+
+OR or BETA*: Reported odds ratio or beta-coefficient associated with strongest SNP risk allele. Note that prior to 2021, any OR <1 was inverted, along with the reported allele, so that all ORs included in the Catalog were >1. This is no longer done, meaning that associations added after 2021 may have OR <1. Appropriate unit and increase/decrease are included for beta coefficients.
+
+95% CI (TEXT)*: Reported 95% confidence interval associated with strongest SNP risk allele, along with unit in the case of beta-coefficients. If 95% CIs are not published, we estimate these using the standard error, where available.
+
+PLATFORM (SNPS PASSING QC)*: Genotyping platform manufacturer used in Stage 1; also includes notation of pooled DNA study design or imputation of SNPs, where applicable
+
+CNV*: Study of copy number variation (yes/no)
+
+ASSOCIATION COUNT+: Number of associations identified for this study
+
+It is also available as an [OWL knowledge base](https://ftp.ebi.ac.uk/pub/databases/gwas/releases/2025/01/31/gwas-kb.owl) that can be loaded into an RDF triple store, but this is only up to date as of Jan. 30, 2025. Working with the OWL file also requires a copy of the [schema ontology](https://ftp.ebi.ac.uk/pub/databases/gwas/releases/2025/01/31/gwas-diagram.owl) and of the [Experimental Factor Ontology (EFO)](http://www.ebi.ac.uk/efo/efo.owl).
+
+ 6. What identifiers are associated with these annotations?
+
+The gene identifiers used are Entrez Gene IDs.
+
+## Conclusions
+- GWAS Catalog seems like a well maintained, accessible resource
+- I wish they had fewer versions of the database, but I understand that granularity is important when dealing with researchers
+
+## Outlook
+- GWAS Catalog is probably not my first choice for GSEA type analyses as all of these SNP-phenotype associations are statistical and SNP to gene mapping does not always accurately capture why a SNP is significantly associated with a trait
+- But if I'm struggling to get any significant enrichments using the GO, I may turn to the GWAS Catalog as some form of validation for my results
