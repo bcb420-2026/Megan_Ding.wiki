@@ -1,4 +1,4 @@
-# 1 Annotation sources- GWAS catalog
+# 1. Annotation sources- GWAS catalog
 ## Objective
 Answer key questions about GWAS catalog.
 ## Duration 
