@@ -10,7 +10,7 @@ Feb. 22, 2026- 1 hr
 
  2. When and where was it published? Was it published?
 
-It was [first published](https://pubmed.ncbi.nlm.nih.gov/24316577/) Dec. 13, 2013 in Nucleic Acids Research.
+It was [first published](https://pubmed.ncbi.nlm.nih.gov/24316577/) Dec. 13, 2013 in Nucleic Acids Research. There is also a [follow up paper](https://pubmed.ncbi.nlm.nih.gov/39530240/) from Nov. 12, 2024.
 
  3. Is this annotation set updated regularly or is it a static source?
 
