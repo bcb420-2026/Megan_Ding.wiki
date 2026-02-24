@@ -184,8 +184,8 @@ enres <- gost(
   highlight = FALSE
 )
 ```
-- need evcodes = TRUE to get gene compositions of terms
-- enres[["result"]][["intersection"]] will give us the genes in our query that are in each term produced
+- need ```evcodes = TRUE``` to get gene compositions of terms
+- ```enres[["result"]][["intersection"]]``` will give us the genes in our query that are in each term produced
 
 - better option to answer Q6, we get TFEC containing terms:
 
