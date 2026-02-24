@@ -107,3 +107,98 @@ The gene identifiers used are Entrez Gene IDs.
 ## Outlook
 - GWAS Catalog is probably not my first choice for GSEA type analyses as all of these SNP-phenotype associations are statistical and SNP to gene mapping does not always accurately capture why a SNP is significantly associated with a trait
 - But if I'm struggling to get any significant enrichments using the GO, I may turn to the GWAS Catalog as some form of validation for my results
+
+# 2. g:profiler Example
+## Objective
+Run g:profiler directly via website and from R on the example gene list.
+
+## Duration 
+Feb. 24, 2026- 30 min
+## Process
+### 2.1 Web interface
+- go to [this website](https://biit.cs.ut.ee/gprofiler/gost), and paste in the gene list
+- Data sources: Reactome, Go biologoical process, and Wiki pathways
+- Multiple hypothesis testing: Benjamini hochberg
+- there are options for different organisms, multiqueries, ordered lists
+- should note version (e113_eg59_p19_6be52918 for this query) as these pathway ontologies get updated and results may not be consistent across versions
+
+1. What is the top term returned in each data source?
+GO:BP, immune system process, $p_{adj}$ = 6.417e-149
+REAC, immune system, $p_{adj}$ = 1.926e-75
+WP, TYROBP causal network in microglia, $p_{adj}$ = 1.259e-21 
+
+2. How many genes are in each of the above genesets returned? (hint, in the Detailed results tab of g:profiler results if you click on the arrows next to the stats heading you will be able to see the number of genes in a term, number of genes in your query and number of genes in your query that are also in your term)
+GO:BP, immune system process, T = 2871, Q = 424, T $\cap$ Q = 291
+REAC, immune system, T = 2085, Q = 335, T $\cap$ Q = 217
+WP, TYROBP causal network in microglia, T = 60, Q = 301, T $\cap$ Q = 27
+
+3. How many genes from our query are found in the above genesets?
+See T $\cap$ Q from 2.
+4. Change g:profiler settings so that you limit the size of the returned genesets. Make sure the returned genesets are between 5 and 200 genes in size. Did that change the results?
+Top hits per dataset:
+GO:BP, antigen processing and presentation, $p_{adj}$ = 1.087e-39
+REAC, Immunoregulatory interactions between a Lymphoid and a non-Lymphoid cell, $p_{adj}$ = 1.046e-27
+WP, TYROBP causal network in microglia, $p_{adj}$ = 1.259e-21 
+
+This gets us results that are more specific.
+
+5. Which of the 4 ovarian cancer expression subtypes do you think this list represents?
+Immunoreactive, due to enrichment of immune related terms.
+
+6. Bonus: The top gene returned for this comparison is TFEC (ensembl gene id:ENSG00000105967). Is it found annotated in any of the pathways returned by g:profiler for our query? What terms is it associated with it g:profiler?
+TFEC is associated with significant GO:BP terms: response to stimulus, response to stress, cellular response to stimulus, positive regulation of biological process, and more.
+
+### 2.2 R interface
+- use code (where query is a character vector of genes):
+```
+enres <- gost(
+  query,
+  organism = "hsapiens",
+  ordered_query = FALSE,
+  multi_query = FALSE,
+  significant = TRUE,
+  exclude_iea = FALSE,
+  measure_underrepresentation = FALSE,
+  evcodes = TRUE,
+  user_threshold = 0.05,
+  correction_method = "fdr",
+  domain_scope = "annotated",
+  custom_bg = NULL,
+  numeric_ns = "",
+  sources = c("GO:BP", "REAC", "WP"),
+  as_short_link = FALSE,
+  highlight = FALSE
+)
+```
+- need evcodes = TRUE to get gene compositions of terms
+- enres[["result"]][["intersection"]] will give us the genes in our query that are in each term produced
+
+- better option to answer Q6, we get TFEC containing terms:
+[1] "GO:BP, response to stimulus, 6.12782646022561e-71"                                     
+ [2] "GO:BP, response to stress, 1.86419387894313e-55"                                       
+ [3] "GO:BP, cellular response to stimulus, 4.48993464573663e-39"                            
+ [4] "GO:BP, positive regulation of biological process, 1.27786850751509e-35"                
+ [5] "GO:BP, positive regulation of cellular process, 5.16722973961269e-27"                  
+ [6] "GO:BP, biological regulation, 3.29916667230349e-26"                                    
+ [7] "GO:BP, regulation of biological process, 6.08192971250024e-25"                         
+ [8] "GO:BP, regulation of cellular process, 9.99672888368501e-23"                           
+ [9] "GO:BP, positive regulation of biosynthetic process, 8.01465705544941e-17"              
+[10] "GO:BP, positive regulation of macromolecule biosynthetic process, 8.46135153285706e-17"
+[11] "GO:BP, positive regulation of metabolic process, 4.56476914868274e-12"                 
+[12] "GO:BP, positive regulation of macromolecule metabolic process, 1.04825246523571e-11"   
+[13] "GO:BP, negative regulation of biological process, 2.66558759350415e-10"                
+[14] "GO:BP, negative regulation of cellular process, 1.47007687360752e-08"                  
+[15] "GO:BP, regulation of gene expression, 2.08330782694226e-06"                            
+[16] "GO:BP, regulation of biosynthetic process, 3.58463427950561e-06"                       
+[17] "GO:BP, regulation of macromolecule biosynthetic process, 4.22610283129812e-06"         
+[18] "GO:BP, regulation of metabolic process, 5.02558765516673e-05"                          
+[19] "GO:BP, regulation of macromolecule metabolic process, 0.000133958609062206"            
+[20] "GO:BP, negative regulation of metabolic process, 0.0083071223766419"                   
+[21] "GO:BP, negative regulation of biosynthetic process, 0.0252646996440208"                
+[22] "GO:BP, negative regulation of macromolecule biosynthetic process, 0.0398180387551562"
+
+## Conclusions
+- web and R interfaces are very user friendly
+
+## Outlook
+- I don't really like the gostplot output -> looking to next week, Cytoscape!
