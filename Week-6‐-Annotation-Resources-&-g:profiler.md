@@ -187,7 +187,7 @@ enres <- gost(
 - need ```evcodes = TRUE``` to get gene compositions of terms
 - ```enres[["result"]][["intersection"]]``` will give us the genes in our query that are in each term produced
 
-- better option to answer Q6, we get TFEC containing terms:
+- better option to answer Q6, we programmatically get TFEC containing terms:
 
 [1] "GO:BP, response to stimulus, 6.12782646022561e-71"    
                                  
