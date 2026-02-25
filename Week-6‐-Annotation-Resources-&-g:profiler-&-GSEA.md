@@ -238,3 +238,47 @@ enres <- gost(
 
 ## Outlook
 - I don't really like the gostplot output -> looking to next week, Cytoscape!
+
+# 3. GSEA Example
+## Objective
+Run GSEA from R on the example ranked gene list using fgsea and clusterProfiler.
+
+## Duration 
+Feb. 24, 2026- 30 min
+## Process
+Explain the reasons for using each of the following parameters:
+mesenchymal vs immuno rank file: Full transcriptome, ranked gene file, our query of interest
+
+genesets from the [baderlab genesetLinks to an external site.](http://download.baderlab.org/EM_Genesets/) collection from September 1, 2025 containing GO biological process, no IEA and pathways: important to have a fixed pathway reference to make analyses reproducible
+
+maximum geneset size of 200- gene sets with too many genes are too non-specific
+
+minimum geneset size of 15- gene sets that are too small may be obscure and not exactly relevant
+
+gene set permutation 1000- for reproducibility
+
+### 3.1 fgsea
+What is the top gene set returned for the Mesenchymal sub type? 
+
+HALLMARK_EPITHELIAL_MESENCHYMAL_TRANSITION, p-value = 0.001137656, $p_{adj}$ = 0.01649762, ES = 0.8628351, NES = 2.570253, n leading edge = 85, top gene = FBN1
+
+What is the top gene set returned for the Immunoreactive subtype? 
+
+HALLMARK_INTERFERON_ALPHA_RESPONSE, p-value = 0.004672897, $p_{adj}$ = 0.02531368, ES = -0.8528943, NES = -2.929697, n leading edge = 59, top gene = GBP4
+
+### 3.2 clusterProfiler::GSEA
+What is the top gene set returned for the Mesenchymal sub type? 
+
+HALLMARK_EPITHELIAL_MESENCHYMAL_TRANSITION, p-value = 1.000000e-10, $p_{adj}$ = 6.190495e-09, ES = 0.8628351, NES = 2.572960, n leading edge = 85, top gene = FBN1
+
+What is the top gene set returned for the Immunoreactive subtype? 
+
+HALLMARK_INTERFERON_ALPHA_RESPONSE, p-value = 1.000000e-10, $p_{adj}$ = 6.190495e-09, ES = -0.8528943, NES = -2.872972, n leading edge = 59, top gene = GBP4 -> caveat: fgsea reverses the leading_edge list for terms with a negative ES, but clusterProfiler does not, so you need to reverse the terms in the core_enrichment column from the result field of the gseaResult object from clusterProfiler::GSEA to get the top underrepresented gene from a ranked list
+
+## Conclusions
+- fgsea seems to have more precise/accurate p-values compared to clusterProfiler::GSEA
+- both packages have similar ES and NES values
+- clusterProfiler::GSEA returns a huge object that includes the enrichment results and the provided background term data, which feels redundant but could be useful for reproducibility as you just need to provide one gseaResult object to show your results and parameters
+- I like fgsea over clusterProfiler for GSEA, but clusterProfiler seems to have more functionality and be easier to use straight from the box (has gseGO, gseKEGG, gseWP, etc. so you don't have to download a background term set, but it is better practice to have a fixed, known background term set; has more interpretable, easier to use associated plots)
+## Outlook
+- I will probably use fgsea in A2 (I don't really want to touch the java app), so I'll have to rough it with the plots
