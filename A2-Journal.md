@@ -34,10 +34,19 @@ Enrichment profiles look decent:
 - a lot of singletons, probably due to my extremely relaxed FDR threshold
 - not really a clear pattern in summary network
 <img width="589" height="380" alt="summary_network1" src="https://github.com/user-attachments/assets/896769db-16a7-4ee3-8ce9-82c5f7f90a92" />
-- how do I make the images less pixely????
+- how do I make the images less pixely????: I can change the image size
 
 ### Lit Comparison
+- I'm finding a lot of non-sex specific literature results
+- My results generally align with the lit, but I have to dig and strech 
 
+### Compiling
+
+works!
+```
+docker run --rm -it -v C:/Users/mding/Desktop/BCB420/Megan_Ding:/home/rstudio/projects --user rstudio risserlin/bcb420-base-image /usr/local/bin/R -e "rmarkdown::render('/home/rstudio/projects/A2_MeganDing.Rmd',output_file='/home/rstudio/projects/A2_MeganDing.html')" > A2_MeganDing_out.html
+
+```
 ## Conclusions
 - some interesting terms relating to protein degradation, general inflammation, and catabolic processes
 - the general inflammation and the transcription related terms align with my current research into the genetic component of the transcriptomic patterns in MDD in youth specifically
