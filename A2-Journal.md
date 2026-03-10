@@ -1,12 +1,14 @@
 ## Objective
-Find a GEO dataset to analyse for my assignments.
+Do ORAs from DEA results from A1.
 
 ## Duration 
-Jan 31, 2026- 30 min
+Mar. 3 to 10- 10 hrs
 
 ## Process
 
-### Query
+### A1 review
+
+- 
 
 
 ## Conclusions
