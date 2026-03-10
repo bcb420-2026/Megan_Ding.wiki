@@ -34,6 +34,7 @@ Enrichment profiles look decent:
 - a lot of singletons, probably due to my extremely relaxed FDR threshold
 - not really a clear pattern in summary network
 <img width="589" height="380" alt="summary_network1" src="https://github.com/user-attachments/assets/896769db-16a7-4ee3-8ce9-82c5f7f90a92" />
+
 - how do I make the images less pixely????: I can change the image size
 
 ### Lit Comparison
