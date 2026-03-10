@@ -45,7 +45,7 @@ Enrichment profiles look decent:
 
 works!
 ```
-docker run --rm -it -v C:/Users/mding/Desktop/BCB420/Megan_Ding:/home/rstudio/projects --user rstudio risserlin/bcb420-base-image /usr/local/bin/R -e "rmarkdown::render('/home/rstudio/projects/A2_MeganDing.Rmd',output_file='/home/rstudio/projects/A2_MeganDing.html')" > A2_MeganDing_out.html
+docker run --rm -it -v C:/Users/mding/Desktop/BCB420/Megan_Ding:/home/rstudio/projects --user rstudio risserlin/bcb420-base-image:winter2026 /usr/local/bin/R -e "rmarkdown::render('/home/rstudio/projects/A2_MeganDing.Rmd',output_file='/home/rstudio/projects/A2_MeganDing.html')" > A2_MeganDing_out.html
 
 ```
 ## Conclusions
